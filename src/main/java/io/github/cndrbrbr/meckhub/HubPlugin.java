@@ -127,7 +127,7 @@ public final class HubPlugin extends JavaPlugin {
                 }
                 out.add(new Game(id, g.getString("name", id), g.getString("beschreibung", ""), target.get(), pingHost,
                         pingPort, g.getString("skin", "default:steve"), icon == null ? Material.GRASS_BLOCK : icon,
-                        g.getString("farbe", "#ffffff"), gear));
+                        g.getString("farbe", "#ffffff"), gear, pose(id, g.getString("haltung", ""))));
             }
         }
         games = List.copyOf(out);
@@ -215,5 +215,20 @@ public final class HubPlugin extends JavaPlugin {
 
     HubListener hub() {
         return hub;
+    }
+
+    /** Haltung aus der config: stehend (Standard), geduckt, sitzend, liegend. */
+    private org.bukkit.entity.Pose pose(String id, String s) {
+        String v = s == null ? "" : s.trim().toLowerCase(java.util.Locale.ROOT);
+        return switch (v) {
+            case "", "stehend" -> null;
+            case "geduckt" -> org.bukkit.entity.Pose.SNEAKING;
+            case "sitzend" -> org.bukkit.entity.Pose.SITTING;
+            case "liegend" -> org.bukkit.entity.Pose.SLEEPING;
+            default -> {
+                getLogger().warning("Spiel " + id + ": Haltung '" + s + "' unbekannt (stehend, geduckt, sitzend, liegend)");
+                yield null;
+            }
+        };
     }
 }

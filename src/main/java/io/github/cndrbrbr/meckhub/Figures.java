@@ -129,6 +129,9 @@ public final class Figures implements Listener {
             e.setHideDescription(true);
             e.setCustomNameVisible(false);
             e.setRotation(l.getYaw(), l.getPitch());
+            if (g.pose() != null) {
+                e.setPose(g.pose());
+            }
             PlayerProfile skin = skins.get(g.id());
             if (skin != null) {
                 e.setPlayerProfile(skin);

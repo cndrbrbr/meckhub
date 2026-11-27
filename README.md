@@ -24,7 +24,7 @@ Steht die Lobby selbst in `bauwelten`, braucht man dort `meckhub.lobby.bauen` (n
 der Lobby im Abenteuermodus, WorldEdit-Befehle und -Werkzeuge sind für sie gesperrt.
 
 Befehle: `/hub` (Spawn), `/hub menue`, Admin: `/hub setspawn`, `/hub figur <spiel> [entfernen]`,
-`/hub liste`, `/hub reload`. Spiele, Skins und Ausrüstung in `config.yml`, Orte in `orte.yml`.
+`/hub liste`, `/hub reload`. Spiele, Skins, Ausrüstung und Haltung (`haltung: stehend|geduckt|sitzend|liegend`) in `config.yml`, Orte in `orte.yml`.
 
 Bauen:
 

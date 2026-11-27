@@ -26,6 +26,7 @@ bauwelten:
 #           "none" = keine Abfrage)
 #   skin:   default:<alex|ari|efe|kai|makena|noor|steve|sunny|zuri>[-slim]  oder  player:<Minecraft-Name>
 #   ausruestung: kopf/brust/beine/fuesse/hand/nebenhand: MATERIAL[#rrggbb][@verzierung:muster]
+#   haltung: stehend (Standard), geduckt, sitzend, liegend
 games:
   inigresso:
     name: Inigresso
@@ -109,3 +110,18 @@ games:
     skin: default:kai
     ausruestung:
       hand: GOLDEN_SHOVEL
+  vapvp:
+    name: VaPvP
+    beschreibung: Varo mit PvP – ein Leben, letztes Team gewinnt
+    target: transfer:2.56.99.112:25570
+    farbe: "#c01818"
+    icon: NETHERITE_SWORD
+    skin: default:steve
+    haltung: geduckt
+    ausruestung:
+      kopf: WITHER_SKELETON_SKULL
+      brust: NETHERITE_CHESTPLATE@redstone:rib
+      beine: NETHERITE_LEGGINGS@redstone:rib
+      fuesse: NETHERITE_BOOTS
+      hand: NETHERITE_SWORD
+      nebenhand: NETHERITE_SWORD
