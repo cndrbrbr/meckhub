@@ -40,6 +40,7 @@ public final class Figures implements Listener {
     private final HubPlugin plugin;
     private final Map<String, Mannequin> figures = new HashMap<>();
     private final Map<String, TextDisplay> labels = new HashMap<>();
+    private final Map<String, java.util.List<Entity>> banners = new HashMap<>();
     private final Map<String, PlayerProfile> skins = new HashMap<>();
 
     public Figures(HubPlugin plugin) {
@@ -68,8 +69,10 @@ public final class Figures implements Listener {
     public void removeAll() {
         figures.values().forEach(Entity::remove);
         labels.values().forEach(Entity::remove);
+        banners.values().forEach(l -> l.forEach(Entity::remove));
         figures.clear();
         labels.clear();
+        banners.clear();
     }
 
     /** Alle 5 s: fehlende Figuren nachziehen, Schilder aktualisieren. */
@@ -90,7 +93,8 @@ public final class Figures implements Listener {
     public void onChunkLoad(ChunkLoadEvent e) {
         Chunk c = e.getChunk();
         for (Entity en : c.getEntities()) {
-            if (en.getScoreboardTags().contains(TAG) && !figures.containsValue(en) && !labels.containsValue(en)) {
+            if (en.getScoreboardTags().contains(TAG) && !figures.containsValue(en) && !labels.containsValue(en)
+                    && banners.values().stream().noneMatch(l -> l.contains(en))) {
                 en.remove();
             }
         }
@@ -115,6 +119,10 @@ public final class Figures implements Listener {
         TextDisplay oldLabel = labels.remove(g.id());
         if (oldLabel != null) {
             oldLabel.remove();
+        }
+        java.util.List<Entity> oldBanner = banners.remove(g.id());
+        if (oldBanner != null) {
+            oldBanner.forEach(Entity::remove);
         }
         Mannequin m = l.getWorld().spawn(l, Mannequin.class, e -> {
             e.setPersistent(false);
@@ -151,6 +159,57 @@ public final class Figures implements Listener {
             d.setText(label(g));
         });
         labels.put(g.id(), t);
+        if (g.banner() != null && g.banner().enabled()) {
+            banners.put(g.id(), banner(g, l));
+        }
+    }
+
+    /**
+     * Titelbanner über dem Schild: Schrift mit Farbverlauf, dunkle Kopie dahinter als 3D-Kante,
+     * darüber das Spielsymbol. Fest ausgerichtet wie die Figur (zur Mitte), nicht mitdrehend.
+     */
+    private java.util.List<Entity> banner(Game g, Location l) {
+        java.util.List<Entity> out = new java.util.ArrayList<>();
+        String text = g.banner().textFor(g);
+        float scale = (float) Banner.scaleFor(text);
+        float yaw = l.getYaw();
+        double fx = -Math.sin(Math.toRadians(yaw)), fz = Math.cos(Math.toRadians(yaw));
+        Location base = l.clone().add(-fx * 0.4, 3.55, -fz * 0.4);
+        base.setYaw(yaw);
+        base.setPitch(0);
+        org.bukkit.util.Transformation scaled = new org.bukkit.util.Transformation(new org.joml.Vector3f(),
+                new org.joml.AxisAngle4f(), new org.joml.Vector3f(scale, scale, scale), new org.joml.AxisAngle4f());
+        // dunkle Kante: leicht nach hinten und unten versetzt
+        Location back = base.clone().add(-fx * 0.06, -0.07, -fz * 0.06);
+        out.add(l.getWorld().spawn(back, TextDisplay.class, d -> bannerText(d, "§x§1§a§1§a§1§a§l" + text, scaled)));
+        out.add(l.getWorld().spawn(base, TextDisplay.class, d -> bannerText(d,
+                Banner.gradient(text, g.banner().fromRgb(g), g.banner().toRgb(g)), scaled)));
+        // Symbol darüber, leicht schräg
+        Location top = base.clone().add(0, 0.25 * scale + 0.75, 0);
+        out.add(l.getWorld().spawn(top, org.bukkit.entity.ItemDisplay.class, d -> {
+            d.setPersistent(false);
+            d.addScoreboardTag(TAG);
+            d.setItemStack(new org.bukkit.inventory.ItemStack(g.icon()));
+            d.setItemDisplayTransform(org.bukkit.entity.ItemDisplay.ItemDisplayTransform.FIXED);
+            d.setBrightness(new Display.Brightness(15, 15));
+            d.setRotation(yaw + 180, 0);
+            d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(),
+                    new org.joml.AxisAngle4f((float) Math.toRadians(20), 0, 0, 1),
+                    new org.joml.Vector3f(1.3f, 1.3f, 1.3f), new org.joml.AxisAngle4f()));
+        }));
+        return out;
+    }
+
+    private static void bannerText(TextDisplay d, String text, org.bukkit.util.Transformation t) {
+        d.setPersistent(false);
+        d.addScoreboardTag(TAG);
+        d.setBillboard(Display.Billboard.FIXED);
+        d.setText(text);
+        d.setLineWidth(1000);
+        d.setShadowed(false);
+        d.setBackgroundColor(Color.fromARGB(0, 0, 0, 0));
+        d.setBrightness(new Display.Brightness(15, 15));
+        d.setTransformation(t);
     }
 
     private String label(Game g) {

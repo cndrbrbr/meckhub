@@ -127,7 +127,9 @@ public final class HubPlugin extends JavaPlugin {
                 }
                 out.add(new Game(id, g.getString("name", id), g.getString("beschreibung", ""), target.get(), pingHost,
                         pingPort, g.getString("skin", "default:steve"), icon == null ? Material.GRASS_BLOCK : icon,
-                        g.getString("farbe", "#ffffff"), gear, pose(id, g.getString("haltung", ""))));
+                        g.getString("farbe", "#ffffff"), gear, pose(id, g.getString("haltung", "")),
+                        new Banner(g.getBoolean("banner.an", true), g.getString("banner.text"),
+                                g.getString("banner.von"), g.getString("banner.bis"))));
             }
         }
         games = List.copyOf(out);
