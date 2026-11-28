@@ -166,7 +166,7 @@ public final class Figures implements Listener {
 
     /**
      * Titelbanner über dem Schild: Schrift mit Farbverlauf, dunkle Kopie dahinter als 3D-Kante,
-     * darüber das Spielsymbol. Fest ausgerichtet wie die Figur (zur Mitte), nicht mitdrehend.
+     * darüber das Spielsymbol. Dreht sich wie das Schild zum Betrachter (senkrecht bleibend).
      */
     private java.util.List<Entity> banner(Game g, Location l) {
         java.util.List<Entity> out = new java.util.ArrayList<>();
@@ -174,14 +174,15 @@ public final class Figures implements Listener {
         float scale = (float) Banner.scaleFor(text);
         float yaw = l.getYaw();
         double fx = -Math.sin(Math.toRadians(yaw)), fz = Math.cos(Math.toRadians(yaw));
-        Location base = l.clone().add(-fx * 0.4, 3.55, -fz * 0.4);
+        Location base = l.clone().add(-fx * 0.4, 3.85, -fz * 0.4);
         base.setYaw(yaw);
         base.setPitch(0);
         org.bukkit.util.Transformation scaled = new org.bukkit.util.Transformation(new org.joml.Vector3f(),
                 new org.joml.AxisAngle4f(), new org.joml.Vector3f(scale, scale, scale), new org.joml.AxisAngle4f());
-        // dunkle Kante: leicht nach hinten und unten versetzt
-        Location back = base.clone().add(-fx * 0.06, -0.07, -fz * 0.06);
-        out.add(l.getWorld().spawn(back, TextDisplay.class, d -> bannerText(d, "§x§1§a§1§a§1§a§l" + text, scaled)));
+        // dunkle Kante: im Blickraum leicht nach rechts unten und nach hinten versetzt (dreht mit)
+        org.bukkit.util.Transformation edge = new org.bukkit.util.Transformation(new org.joml.Vector3f(0.05f, -0.07f, -0.03f),
+                new org.joml.AxisAngle4f(), new org.joml.Vector3f(scale, scale, scale), new org.joml.AxisAngle4f());
+        out.add(l.getWorld().spawn(base, TextDisplay.class, d -> bannerText(d, "§x§1§a§1§a§1§a§l" + text, edge)));
         out.add(l.getWorld().spawn(base, TextDisplay.class, d -> bannerText(d,
                 Banner.gradient(text, g.banner().fromRgb(g), g.banner().toRgb(g)), scaled)));
         // Symbol darüber, leicht schräg
@@ -192,7 +193,7 @@ public final class Figures implements Listener {
             d.setItemStack(new org.bukkit.inventory.ItemStack(g.icon()));
             d.setItemDisplayTransform(org.bukkit.entity.ItemDisplay.ItemDisplayTransform.FIXED);
             d.setBrightness(new Display.Brightness(15, 15));
-            d.setRotation(yaw + 180, 0);
+            d.setBillboard(Display.Billboard.VERTICAL);
             d.setTransformation(new org.bukkit.util.Transformation(new org.joml.Vector3f(),
                     new org.joml.AxisAngle4f((float) Math.toRadians(20), 0, 0, 1),
                     new org.joml.Vector3f(1.3f, 1.3f, 1.3f), new org.joml.AxisAngle4f()));
@@ -203,7 +204,7 @@ public final class Figures implements Listener {
     private static void bannerText(TextDisplay d, String text, org.bukkit.util.Transformation t) {
         d.setPersistent(false);
         d.addScoreboardTag(TAG);
-        d.setBillboard(Display.Billboard.FIXED);
+        d.setBillboard(Display.Billboard.VERTICAL);
         d.setText(text);
         d.setLineWidth(1000);
         d.setShadowed(false);
