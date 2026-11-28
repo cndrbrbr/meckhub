@@ -1,0 +1,5 @@
+name: MeckLobby
+main: io.github.cndrbrbr.mecklobby.LobbyBungee
+version: 1.0.0
+author: cndrbrbr
+description: /lobby bringt von jedem Server des Netzes in die Lobby

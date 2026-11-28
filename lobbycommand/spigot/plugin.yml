@@ -1,0 +1,10 @@
+name: MeckLobby
+main: io.github.cndrbrbr.mecklobby.LobbyTransfer
+version: 1.0.0
+api-version: '26.3'
+author: cndrbrbr
+description: /lobby schickt per Transfer zur Lobby von meckminecraft.de
+commands:
+  lobby:
+    description: Zurück in die Lobby von meckminecraft.de
+    usage: /lobby
