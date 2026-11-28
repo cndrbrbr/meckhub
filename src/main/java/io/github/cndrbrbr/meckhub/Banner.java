@@ -8,8 +8,9 @@ import java.util.Locale;
  * @param text Bannertext, null = Spielname in Großbuchstaben
  * @param from Startfarbe "#rrggbb", null = aus der Spielfarbe aufgehellt
  * @param to   Endfarbe "#rrggbb", null = aus der Spielfarbe abgedunkelt
+ * @param width Zielbreite in Blöcken, 0 = Standard ({@link #TARGET_WIDTH})
  */
-public record Banner(boolean enabled, String text, String from, String to) {
+public record Banner(boolean enabled, String text, String from, String to, double width) {
 
     /** Breite des Banners in Blöcken, an die die Schrift angepasst wird. */
     static final double TARGET_WIDTH = 4.6;
@@ -72,7 +73,17 @@ public record Banner(boolean enabled, String text, String from, String to) {
      * ca. 7 Pixel je Zeichen, 40 Pixel = 1 Block bei Skalierung 1.
      */
     public static double scaleFor(String text) {
+        return scaleFor(text, TARGET_WIDTH);
+    }
+
+    public static double scaleFor(String text, double width) {
+        double target = width > 0 ? width : TARGET_WIDTH;
         double widthAt1 = Math.max(1, text.length()) * 7 / 40.0;
-        return Math.max(MIN_SCALE, Math.min(MAX_SCALE, TARGET_WIDTH / widthAt1));
+        double min = Math.min(MIN_SCALE, target / widthAt1);
+        return Math.max(min, Math.min(MAX_SCALE, target / widthAt1));
+    }
+
+    public double scaleFor(Game g) {
+        return scaleFor(textFor(g), width);
     }
 }

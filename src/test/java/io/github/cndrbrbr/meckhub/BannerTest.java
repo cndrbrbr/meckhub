@@ -23,12 +23,18 @@ class BannerTest {
     }
 
     @Test
+    void customWidth() {
+        assertEquals(2.8, 11 * 7 / 40.0 * Banner.scaleFor("12 DROPPERS", 2.8), 1e-9);
+        assertEquals(Banner.scaleFor("VAPVP"), Banner.scaleFor("VAPVP", 0));
+    }
+
+    @Test
     void colorsFromGameColor() {
         Game g = new Game("x", "Inigresso", "", null, null, 0, "", null, "#7cf04a", java.util.Map.of(), null,
-                new Banner(true, null, null, null));
+                new Banner(true, null, null, null, 0));
         assertEquals("INIGRESSO", g.banner().textFor(g));
         assertTrue(g.banner().fromRgb(g) != g.banner().toRgb(g));
-        Banner custom = new Banner(true, "Meck", "#112233", "#445566");
+        Banner custom = new Banner(true, "Meck", "#112233", "#445566", 0);
         assertEquals(0x112233, custom.fromRgb(g));
         assertEquals("MECK", custom.textFor(g));
     }

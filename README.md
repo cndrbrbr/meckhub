@@ -15,7 +15,7 @@ rechts die alte Lobby „SpawnHub“, die über die Brücke angebunden ist.*
   Zielserver braucht `accepts-transfers=true`)
 - `world:<name>` – Welt auf demselben Server (z. B. Multiverse)
 
-Über jeder Figur: Name, Beschreibung, Spieler online (Server-List-Ping alle 10 s). Darüber ein großes Titelbanner (Spielname mit Farbverlauf aus `farbe`, 3D-Kante, Spielsymbol `icon` obendrauf); abschaltbar oder anpassbar je Spiel mit `banner: {an: false}` bzw. `banner: {text: …, von: "#rrggbb", bis: "#rrggbb"}`. In der Eingangswelt:
+Über jeder Figur: Name, Beschreibung, Spieler online (Server-List-Ping alle 10 s). Darüber ein großes Titelbanner (Spielname mit Farbverlauf aus `farbe`, 3D-Kante, Spielsymbol `icon` obendrauf); abschaltbar oder anpassbar je Spiel mit `banner: {an: false}` bzw. `banner: {text: …, von: "#rrggbb", bis: "#rrggbb", breite: 3}`. In der Eingangswelt:
 Abenteuermodus, kein Schaden/Hunger, Fall ins Leere → Spawn, Kompass in der Schnellleiste.
 
 **Bauwelten** (`bauwelten:` in der config): Wer `meckhub.bauen.<welt>` oder `meckhub.bauen.*` hat,

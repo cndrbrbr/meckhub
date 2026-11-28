@@ -171,7 +171,7 @@ public final class Figures implements Listener {
     private java.util.List<Entity> banner(Game g, Location l) {
         java.util.List<Entity> out = new java.util.ArrayList<>();
         String text = g.banner().textFor(g);
-        float scale = (float) Banner.scaleFor(text);
+        float scale = (float) g.banner().scaleFor(g);
         float yaw = l.getYaw();
         double fx = -Math.sin(Math.toRadians(yaw)), fz = Math.cos(Math.toRadians(yaw));
         Location base = l.clone().add(-fx * 0.4, 3.85, -fz * 0.4);

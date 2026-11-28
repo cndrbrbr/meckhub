@@ -27,7 +27,8 @@ bauwelten:
 #   skin:   default:<alex|ari|efe|kai|makena|noor|steve|sunny|zuri>[-slim]  oder  player:<Minecraft-Name>
 #   ausruestung: kopf/brust/beine/fuesse/hand/nebenhand: MATERIAL[#rrggbb][@verzierung:muster]
 #   haltung: stehend (Standard), geduckt, sitzend, liegend
-#   banner: Titelbanner über dem Schild – an: true|false, text: (Standard Name), von/bis: "#rrggbb" (Standard aus farbe)
+#   banner: Titelbanner über dem Schild – an: true|false, text: (Standard Name), von/bis: "#rrggbb" (Standard aus farbe),
+#           breite: Zielbreite in Blöcken (Standard 4.6; kleiner, wenn Figuren eng stehen)
 games:
   inigresso:
     name: Inigresso
