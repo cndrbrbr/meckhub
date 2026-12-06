@@ -8,6 +8,7 @@ Erzeugt die Icons (32×32-Pixel-Art auf dunkler Kachel) und Banner (1600×400) a
 
 - `gen.py`: Zeichenfläche, die ersten fünf Motive (Inigresso, RoboFortress, BuildContest, WorldMystery, VaPvP), Banner-Layout.
 - `motifs2.py`: die übrigen Lobby-Figuren (MeckTown, OnyxCraft, SoftSurvival, JavaScript, Schulcampus, Minion, 12 Droppers, Parkour Travel, THE CUBE).
+- `motifs3.py`: Banner und Icon von MeckMinecraft selbst (`assets/` in diesem Repo, klein im Kopf der Startseite von meckminecraft.de).
 - Akzentfarben wie auf der Servermap bzw. in der MeckHub-Konfiguration.
 
 Verwendet in: `assets/` der Plugin-Repos (README), meckminecraft.de `images/icons/` (Servermap, Spiele-Seite)

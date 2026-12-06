@@ -1,4 +1,6 @@
-# MeckHub
+<p align="center"><img src="assets/banner.png" alt="MeckMinecraft: Minecraft im Unterricht, Lobby auf meckminecraft.de" width="100%"></p>
+
+# <img src="assets/icon.png" alt="" width="40" align="center"> MeckHub
 
 Eingangswelt für den Lobby-Server: Spielfiguren (Mannequins) und ein Kompass-Menü führen zu den Spielen.
 

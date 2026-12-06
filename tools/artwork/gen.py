@@ -368,6 +368,7 @@ GAMES = {
 }
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "motifs2.py")).read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "motifs3.py")).read())
 
 # ---------------------------------------------------------------- icon SVG
 
