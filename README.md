@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/banner.png" alt="MeckMinecraft: Minecraft im Unterricht, Lobby auf meckminecraft.de" width="100%"></p>
+<p align="center"><img src="assets/banner.png" alt="MeckMinecraft – Minecraft im Unterricht: Roboter, Server-Racks und Neon-Gitter" width="100%"></p>
 
 # <img src="assets/icon.png" alt="" width="40" align="center"> MeckHub
 
