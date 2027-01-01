@@ -1,7 +1,7 @@
 name: MeckHub
 version: ${project.version}
 main: io.github.cndrbrbr.meckhub.HubPlugin
-api-version: '26.3'
+api-version: '${api.version}'
 author: cndrbrbr
 description: Eingangswelt mit Spielfiguren und Menü zu den Spielen.
 softdepend: [Multiverse-Core]

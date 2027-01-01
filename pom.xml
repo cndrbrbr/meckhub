@@ -6,7 +6,7 @@
 
     <groupId>io.github.cndrbrbr</groupId>
     <artifactId>meckhub</artifactId>
-    <version>0.2.8</version>
+    <version>0.2.9</version>
     <packaging>jar</packaging>
 
     <name>MeckHub</name>
@@ -16,7 +16,14 @@
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <spigot.version>26.3-R0.1-SNAPSHOT</spigot.version>
+        <!-- Server-API, gegen die gebaut wird (per Profil umschaltbar, siehe unten) -->
+        <server.api.group>org.spigotmc</server.api.group>
+        <server.api.artifact>spigot-api</server.api.artifact>
+        <server.api.version>26.3-R0.1-SNAPSHOT</server.api.version>
+        <api.version>26.3</api.version>
+        <jar.suffix></jar.suffix>
+        <!-- API-abhaengige Quellen (MannequinCompat): src/spigot oder src/paper -->
+        <compat.dir>spigot</compat.dir>
         <junit.version>5.11.3</junit.version>
         <mockito.version>5.18.0</mockito.version>
     </properties>
@@ -29,13 +36,17 @@
             <id>spigotmc-repo</id>
             <url>https://hub.spigotmc.org/nexus/content/repositories/snapshots/</url>
         </repository>
+        <repository>
+            <id>papermc-repo</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
     </repositories>
 
     <dependencies>
         <dependency>
-            <groupId>org.spigotmc</groupId>
-            <artifactId>spigot-api</artifactId>
-            <version>${spigot.version}</version>
+            <groupId>${server.api.group}</groupId>
+            <artifactId>${server.api.artifact}</artifactId>
+            <version>${server.api.version}</version>
             <scope>provided</scope>
         </dependency>
 
@@ -63,7 +74,7 @@
     </dependencies>
 
     <build>
-        <finalName>${project.artifactId}-${project.version}</finalName>
+        <finalName>${project.artifactId}-${project.version}${jar.suffix}</finalName>
         <resources>
             <resource>
                 <directory>src/main/resources</directory>
@@ -82,10 +93,55 @@
                 <version>3.3.1</version>
             </plugin>
             <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>add-compat-source</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>add-source</goal>
+                        </goals>
+                        <configuration>
+                            <sources>
+                                <source>src/${compat.dir}/java</source>
+                            </sources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
             </plugin>
         </plugins>
     </build>
+
+    <!-- Server-API zum Bauen:
+           (ohne Profil)   spigot-api 26.3        → meckhub-<v>.jar
+           -Pspigot-26.4   spigot-api 26.4        → meckhub-<v>-spigot26.4.jar
+           -Ppaper-26.4    paper-api 26.4 (alpha) → meckhub-<v>-paper26.4.jar -->
+    <profiles>
+        <profile>
+            <id>spigot-26.4</id>
+            <properties>
+                <server.api.version>26.4-R0.1-SNAPSHOT</server.api.version>
+                <api.version>26.4</api.version>
+                <jar.suffix>-spigot26.4</jar.suffix>
+            </properties>
+        </profile>
+        <profile>
+            <id>paper-26.4</id>
+            <properties>
+                <server.api.group>io.papermc.paper</server.api.group>
+                <server.api.artifact>paper-api</server.api.artifact>
+                <server.api.version>26.4.build.71-alpha</server.api.version>
+                <api.version>26.4</api.version>
+                <jar.suffix>-paper26.4</jar.suffix>
+                <compat.dir>paper</compat.dir>
+            </properties>
+        </profile>
+    </profiles>
 </project>

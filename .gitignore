@@ -3,3 +3,5 @@ target/
 .idea/
 *.iml
 .vscode/
+rel/
+__pycache__/

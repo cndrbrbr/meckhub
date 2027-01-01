@@ -134,7 +134,7 @@ public final class Figures implements Listener {
             e.setGravity(false);
             e.setCollidable(false);
             e.setRemoveWhenFarAway(false);
-            e.setHideDescription(true);
+            MannequinCompat.hideDescription(e);
             e.setCustomNameVisible(false);
             e.setRotation(l.getYaw(), l.getPitch());
             if (g.pose() != null) {
@@ -142,7 +142,7 @@ public final class Figures implements Listener {
             }
             PlayerProfile skin = skins.get(g.id());
             if (skin != null) {
-                e.setPlayerProfile(skin);
+                MannequinCompat.setSkin(e, skin);
             }
             for (var en : g.gear().entrySet()) {
                 item(en.getValue()).ifPresent(it -> e.getEquipment().setItem(en.getKey(), it));
@@ -248,7 +248,7 @@ public final class Figures implements Listener {
                         skins.put(g.id(), prof);
                         Mannequin m = figures.get(g.id());
                         if (m != null && m.isValid()) {
-                            m.setPlayerProfile(prof);
+                            MannequinCompat.setSkin(m, prof);
                         }
                     }));
         }

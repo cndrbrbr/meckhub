@@ -32,5 +32,15 @@ Bauen:
 
 ```
 docker run --rm -v $PWD:/src -v /root/.m2:/root/.m2 -w /src \
-  maven:3.9-eclipse-temurin-25 mvn -q -B package
+  maven:3.9-eclipse-temurin-25 mvn -q -B package [-Pspigot-26.4 | -Ppaper-26.4]
 ```
+
+| Profil | Server | Jar |
+|---|---|---|
+| (keins) | Spigot 26.3 | `target/meckhub-<version>.jar` |
+| `-Pspigot-26.4` | Spigot 26.4 / 26.4.1 | `target/meckhub-<version>-spigot26.4.jar` |
+| `-Ppaper-26.4` | Paper 26.4 (gebaut gegen `paper-api` 26.4.build.71-alpha) | `target/meckhub-<version>-paper26.4.jar` |
+
+Spigot und Paper haben für Mannequins verschiedene Methoden (Skin, Untertitel). Diese Aufrufe stehen in
+`MannequinCompat`, je einmal in `src/spigot/java` und `src/paper/java`; das Profil wählt die passende Fassung.
+Fertige Jars gibt es unter [Releases](https://github.com/cndrbrbr/meckhub/releases).
